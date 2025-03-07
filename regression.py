@@ -12,3 +12,17 @@ def cost_function(X, y, w, b):
     n = len(y)
     predictions = w * X + b
     return np.sum((predictions - y) ** 2) / (2 * n)
+
+
+def gradient_descent(X, y, lr=0.01, epochs=1000):
+    w, b = 0.0, 0.0
+    n = len(y)
+    history = []
+    for _ in range(epochs):
+        predictions = w * X + b
+        dw = np.sum((predictions - y) * X) / n
+        db = np.sum(predictions - y) / n
+        w -= lr * dw
+        b -= lr * db
+        history.append(cost_function(X, y, w, b))
+    return w, b, history
