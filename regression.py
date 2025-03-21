@@ -26,3 +26,7 @@ def gradient_descent(X, y, lr=0.01, epochs=1000):
         b -= lr * db
         history.append(cost_function(X, y, w, b))
     return w, b, history
+
+
+def predict(X, w, b):
+    return w * X + b
