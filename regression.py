@@ -30,3 +30,13 @@ def gradient_descent(X, y, lr=0.01, epochs=1000):
 
 def predict(X, w, b):
     return w * X + b
+
+
+def evaluate(y_true, y_pred):
+    n = len(y_true)
+    mse = np.sum((y_true - y_pred) ** 2) / n
+    rmse = np.sqrt(mse)
+    ss_res = np.sum((y_true - y_pred) ** 2)
+    ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
+    r2 = 1 - ss_res / ss_tot
+    return {"mse": mse, "rmse": rmse, "r2": r2}
