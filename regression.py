@@ -40,3 +40,9 @@ def evaluate(y_true, y_pred):
     ss_tot = np.sum((y_true - np.mean(y_true)) ** 2)
     r2 = 1 - ss_res / ss_tot
     return {"mse": mse, "rmse": rmse, "r2": r2}
+
+
+def feature_scaling(X):
+    mean = np.mean(X)
+    std = np.std(X)
+    return (X - mean) / std, mean, std
